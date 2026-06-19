@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11110f">
+  <title>Navaja & Nube | Control del negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Inicio">
+        <span class="brand-mark">N<span>&</span>N</span>
+        <span>
+          <strong>Navaja & Nube</strong>
+          <small>Barber studio</small>
+        </span>
+      </a>
+
+      <nav class="nav-list" aria-label="Navegacion principal">
+        <button class="nav-item active" data-section="dashboard">
+          <span class="nav-icon">⌂</span> Resumen
+        </button>
+        <button class="nav-item" data-section="appointments">
+          <span class="nav-icon">□</span> Citas
+          <span class="nav-count" id="appointmentCount">0</span>
+        </button>
+        <button class="nav-item" data-section="tickets">
+          <span class="nav-icon">#</span> Tickets
+          <span class="nav-count" id="ticketCount">0</span>
+        </button>
+        <button class="nav-item" data-section="clients">
+          <span class="nav-icon">◎</span> Clientes
+        </button>
+        <button class="nav-item" data-section="inventory">
+          <span class="nav-icon">◇</span> Inventario
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="status-dot"></span>
+        <p><strong>Negocio abierto</strong><br><small>Hasta las 8:00 p. m.</small></p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar">KM</div>
+        <div>
+          <strong>Kevin Méndez</strong>
+          <small>Administrador</small>
+        </div>
+        <button class="icon-button" aria-label="Configuracion">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+          <p class="eyebrow" id="todayLabel">LUNES, 8 DE JUNIO</p>
+          <h1 id="pageTitle">Buenas tardes, Kevin.</h1>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="globalSearch" type="search" placeholder="Buscar cliente...">
+          </label>
+          <button class="primary-button" id="newAppointmentButton">
+            <span>＋</span> Nueva cita
+          </button>
+          <button class="secondary-button" id="publicTicketButton">
+            Portal cliente
+          </button>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="hero-grid">
+          <article class="hero-card">
+            <div class="hero-copy">
+              <span class="pill">EN VIVO</span>
+              <h2>Tu negocio,<br>todo bajo control.</h2>
+              <p id="heroSummary">Hoy tienes citas por atender y productos listos para vender.</p>
+              <button class="text-button" data-go-section="appointments">Ver agenda completa <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="pole">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="comb"></div>
+              <div class="scissors">✂</div>
+            </div>
+          </article>
+
+          <article class="next-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">PRÓXIMA CITA</p>
+                <h3 id="nextAppointmentTime">Sin citas</h3>
+              </div>
+              <span class="time-badge" id="nextAppointmentCountdown">Disponible</span>
+            </div>
+            <div class="next-client" id="nextAppointmentClient">
+              <div class="client-avatar dark">--</div>
+              <div>
+                <strong>Agenda disponible</strong>
+                <small>Crea una nueva cita</small>
+              </div>
+            </div>
+            <div class="service-line" id="nextAppointmentService">
+              <span>✦</span>
+              <div><small>Servicio</small><strong>Sin asignar</strong></div>
+              <strong class="service-price">RD$0</strong>
+            </div>
+            <button class="secondary-button full" data-go-section="appointments">Gestionar cita</button>
+          </article>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card">
+            <span class="metric-icon mint">□</span>
+            <div><small>Citas de hoy</small><strong id="todayAppointmentsMetric">0</strong></div>
+            <span class="metric-note positive" id="confirmedMetric">0 confirmadas</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon amber">$</span>
+            <div><small>Ingreso estimado</small><strong id="revenueMetric">RD$0</strong></div>
+            <span class="metric-note">Servicios de hoy</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon violet">◇</span>
+            <div><small>Stock de vapes</small><strong id="stockMetric">0</strong></div>
+            <span class="metric-note warning" id="lowStockMetric">0 con stock bajo</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon blue">◎</span>
+            <div><small>Clientes</small><strong id="clientsMetric">0</strong></div>
+            <span class="metric-note positive" id="newClientsMetric">Base activa</span>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div><p class="eyebrow">AGENDA</p><h3>Hoy en la silla</h3></div>
+              <button class="text-button" data-go-section="appointments">Ver todas →</button>
+            </div>
+            <div class="timeline" id="dashboardTimeline"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div><p class="eyebrow">INVENTARIO</p><h3>Atención requerida</h3></div>
+              <button class="text-button" data-go-section="inventory">Revisar →</button>
+            </div>
+            <div class="stock-list" id="dashboardStock"></div>
+            <div class="adult-notice">
+              <span>ID</span>
+              <p><strong>Venta responsable</strong><small>Verifica documento y normativa local antes de cada venta.</small></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="appointmentsPage">
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">ORGANIZA TU DÍA</p>
+            <h2>Agenda de citas</h2>
+          </div>
+          <div class="filter-group">
+            <select id="barberFilter" aria-label="Filtrar por barbero">
+              <option value="all">Todos los barberos</option>
+            </select>
+            <select id="statusFilter" aria-label="Filtrar por estado">
+              <option value="all">Todos los estados</option>
+              <option value="confirmed">Confirmada</option>
+              <option value="pending">Pendiente</option>
+              <option value="completed">Completada</option>
+              <option value="cancelled">Cancelada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="agenda-layout">
+          <article class="panel calendar-card">
+            <div class="calendar-top">
+              <button class="icon-button" id="previousDay" aria-label="Dia anterior">←</button>
+              <div>
+                <strong id="agendaDateTitle">Hoy</strong>
+                <small id="agendaDateSubtitle"></small>
+              </div>
+              <button class="icon-button" id="nextDay" aria-label="Dia siguiente">→</button>
+            </div>
+            <div class="agenda-list" id="agendaList"></div>
+          </article>
+          <aside class="panel day-summary">
+            <p class="eyebrow">RESUMEN DEL DÍA</p>
+            <div class="summary-ring">
+              <strong id="occupancyPercent">0%</strong>
+              <small>ocupación</small>
+            </div>
+            <div class="summary-row"><span>Citas</span><strong id="summaryAppointments">0</strong></div>
+            <div class="summary-row"><span>Horas reservadas</span><strong id="summaryHours">0 h</strong></div>
+            <div class="summary-row"><span>Ingreso estimado</span><strong id="summaryRevenue">RD$0</strong></div>
+            <button class="primary-button full" id="sideNewAppointment">＋ Agregar cita</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="ticketsPage">
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">SOLICITUDES WEB</p>
+            <h2>Tickets de citas</h2>
+          </div>
+          <button class="primary-button" id="openPublicTicketFromTickets">Abrir portal cliente</button>
+        </div>
+
+        <div class="ticket-layout">
+          <article class="panel customer-preview">
+            <p class="eyebrow">VISTA DEL CLIENTE</p>
+            <h3>El cliente pide turno sin llamar.</h3>
+            <p>Completa sus datos, elige servicio y horario preferido. El sistema genera un ticket para que el negocio lo confirme.</p>
+            <button class="primary-button full" id="customerPreviewButton">Crear ticket demo</button>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div><p class="eyebrow">BANDEJA</p><h3>Solicitudes recibidas</h3></div>
+              <span class="time-badge" id="pendingTicketBadge">0 pendientes</span>
+            </div>
+            <div class="ticket-list" id="ticketList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="clientsPage">
+        <div class="section-toolbar">
+          <div><p class="eyebrow">TU COMUNIDAD</p><h2>Clientes</h2></div>
+          <label class="search-box light">
+            <span>⌕</span>
+            <input id="clientSearch" type="search" placeholder="Nombre o teléfono">
+          </label>
+        </div>
+        <div class="client-grid" id="clientGrid"></div>
+      </section>
+
+      <section class="page" id="inventoryPage">
+        <div class="section-toolbar">
+          <div>
+            <p class="eyebrow">TIENDA</p>
+            <h2>Inventario de vapes</h2>
+          </div>
+          <div class="inventory-actions">
+            <label class="search-box light">
+              <span>⌕</span>
+              <input id="inventorySearch" type="search" placeholder="Buscar producto">
+            </label>
+            <button class="primary-button" id="newProductButton">＋ Producto</button>
+          </div>
+        </div>
+        <div class="compliance-banner">
+          <span class="compliance-icon">!</span>
+          <p><strong>Control para venta exclusiva a adultos.</strong> Esta demo no procesa pagos. Confirma la edad con documento válido y configura las reglas aplicables en tu localidad.</p>
+        </div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+    <form class="modal" id="ticketForm">
+      <div class="modal-header">
+        <div><p class="eyebrow">PORTAL CLIENTE</p><h2 id="ticketModalTitle">Solicitar cita</h2></div>
+        <button type="button" class="close-button" data-close-modal="ticketModal">×</button>
+      </div>
+      <div class="portal-intro">
+        <strong>Demo de autoservicio</strong>
+        <span>El cliente crea un ticket. El negocio confirma la hora antes de convertirlo en cita.</span>
+      </div>
+      <div class="form-grid">
+        <label class="field full-width">Nombre
+          <input id="ticketClient" required placeholder="Tu nombre">
+        </label>
+        <label class="field">Telefono
+          <input id="ticketPhone" required inputmode="tel" placeholder="809-555-0101">
+        </label>
+        <label class="field">Servicio
+          <select id="ticketService" required></select>
+        </label>
+        <label class="field">Fecha preferida
+          <input id="ticketDate" type="date" required>
+        </label>
+        <label class="field">Hora preferida
+          <input id="ticketTime" type="time" required>
+        </label>
+        <label class="field full-width">Mensaje
+          <textarea id="ticketNotes" rows="3" placeholder="Ej. Quiero un degradado bajo y barba."></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" data-close-modal="ticketModal">Cancelar</button>
+        <button type="submit" class="primary-button">Crear ticket</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="appointmentModal" role="dialog" aria-modal="true" aria-labelledby="appointmentModalTitle">
+    <form class="modal" id="appointmentForm">
+      <div class="modal-header">
+        <div><p class="eyebrow">AGENDA</p><h2 id="appointmentModalTitle">Nueva cita</h2></div>
+        <button type="button" class="close-button" data-close-modal="appointmentModal">×</button>
+      </div>
+      <input type="hidden" id="appointmentId">
+      <div class="form-grid">
+        <label class="field full-width">Cliente
+          <input id="appointmentClient" required placeholder="Ej. Carlos Ramírez">
+        </label>
+        <label class="field">Teléfono
+          <input id="appointmentPhone" required inputmode="tel" placeholder="809-555-0101">
+        </label>
+        <label class="field">Barbero
+          <select id="appointmentBarber" required>
+            <option value="Kevin">Kevin</option>
+            <option value="Luis">Luis</option>
+            <option value="Dani">Dani</option>
+          </select>
+        </label>
+        <label class="field">Fecha
+          <input id="appointmentDate" type="date" required>
+        </label>
+        <label class="field">Hora
+          <input id="appointmentTime" type="time" required>
+        </label>
+        <label class="field full-width">Servicio
+          <select id="appointmentService" required></select>
+        </label>
+        <label class="field full-width">Notas
+          <textarea id="appointmentNotes" rows="3" placeholder="Preferencias, estilo de corte..."></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" data-close-modal="appointmentModal">Cancelar</button>
+        <button type="submit" class="primary-button">Guardar cita</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="saleModal" role="dialog" aria-modal="true" aria-labelledby="saleModalTitle">
+    <form class="modal compact" id="saleForm">
+      <div class="modal-header">
+        <div><p class="eyebrow">SALIDA DE INVENTARIO</p><h2 id="saleModalTitle">Registrar venta</h2></div>
+        <button type="button" class="close-button" data-close-modal="saleModal">×</button>
+      </div>
+      <input type="hidden" id="saleProductId">
+      <div class="sale-product" id="saleProductSummary"></div>
+      <label class="field">Cantidad
+        <input id="saleQuantity" type="number" min="1" value="1" required>
+      </label>
+      <label class="verification-check">
+        <input id="ageVerified" type="checkbox" required>
+        <span><strong>Edad verificada</strong><small>Confirmo que revisé un documento válido y cumplí la normativa local.</small></span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" data-close-modal="saleModal">Cancelar</button>
+        <button type="submit" class="primary-button">Confirmar salida</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <form class="modal compact" id="productForm">
+      <div class="modal-header">
+        <div><p class="eyebrow">INVENTARIO</p><h2 id="productModalTitle">Nuevo producto</h2></div>
+        <button type="button" class="close-button" data-close-modal="productModal">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="field full-width">Producto
+          <input id="productName" required placeholder="Ej. Cloud Mint">
+        </label>
+        <label class="field">Sabor / variante
+          <input id="productFlavor" required placeholder="Menta">
+        </label>
+        <label class="field">Precio (RD$)
+          <input id="productPrice" type="number" min="0" step="50" required>
+        </label>
+        <label class="field">Cantidad
+          <input id="productStock" type="number" min="0" required>
+        </label>
+        <label class="field">Stock mínimo
+          <input id="productMinimum" type="number" min="0" value="5" required>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" data-close-modal="productModal">Cancelar</button>
+        <button type="submit" class="primary-button">Agregar producto</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

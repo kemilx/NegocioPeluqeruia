@@ -1,0 +1,9 @@
+{
+  "name": "peluqueria-vape-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo de agenda e inventario para peluqueria y tienda de vapes",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
