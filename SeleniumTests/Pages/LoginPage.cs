@@ -1,4 +1,5 @@
 using OpenQA.Selenium;
+using SeleniumTests.Infrastructure;
 
 namespace SeleniumTests.Pages;
 
@@ -15,8 +16,11 @@ internal sealed class LoginPage(IWebDriver driver)
     {
         Username.Clear();
         Username.SendKeys(username);
+        TestDelay.Wait();
         Password.Clear();
         Password.SendKeys(password);
+        TestDelay.Wait();
         driver.FindElement(By.Id("loginButton")).Click();
+        TestDelay.Wait();
     }
 }

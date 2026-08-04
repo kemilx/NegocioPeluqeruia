@@ -1,13 +1,22 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using SeleniumTests.Infrastructure;
 
 namespace SeleniumTests.Pages;
 
 internal sealed class AppointmentsPage(IWebDriver driver)
 {
-    public void Open() => driver.FindElement(By.CssSelector("[data-section='appointments']")).Click();
+    public void Open()
+    {
+        driver.FindElement(By.CssSelector("[data-section='appointments']")).Click();
+        TestDelay.Wait();
+    }
 
-    public void BeginNew() => driver.FindElement(By.Id("newAppointmentButton")).Click();
+    public void BeginNew()
+    {
+        driver.FindElement(By.Id("newAppointmentButton")).Click();
+        TestDelay.Wait();
+    }
 
     public void Fill(string client, string phone = "809-555-0199", string? notes = null)
     {
@@ -18,19 +27,29 @@ internal sealed class AppointmentsPage(IWebDriver driver)
         if (notes is not null) Set(By.Id("appointmentNotes"), notes);
     }
 
-    public void Save() => driver.FindElement(By.CssSelector("#appointmentForm button[type='submit']")).Click();
+    public void Save()
+    {
+        driver.FindElement(By.CssSelector("#appointmentForm button[type='submit']")).Click();
+        TestDelay.Wait();
+    }
 
     public bool ContainsClient(string client) => driver.FindElements(RowByClient(client)).Count > 0;
 
     public string ClientValidationMessage => driver.FindElement(By.Id("appointmentClient")).GetDomProperty("validationMessage");
 
-    public void Edit(string client) => Row(client).FindElement(By.CssSelector("[data-edit-appointment]")).Click();
+    public void Edit(string client)
+    {
+        Row(client).FindElement(By.CssSelector("[data-edit-appointment]")).Click();
+        TestDelay.Wait();
+    }
 
     public void Delete(string client, bool confirm)
     {
         Row(client).FindElement(By.CssSelector("[data-delete-appointment]")).Click();
+        TestDelay.Wait();
         if (confirm) driver.SwitchTo().Alert().Accept();
         else driver.SwitchTo().Alert().Dismiss();
+        TestDelay.Wait();
     }
 
     public string NotesValue => driver.FindElement(By.Id("appointmentNotes")).GetDomProperty("value");
@@ -38,6 +57,7 @@ internal sealed class AppointmentsPage(IWebDriver driver)
     public void SearchClient(string query)
     {
         driver.FindElement(By.CssSelector("[data-section='clients']")).Click();
+        TestDelay.Wait();
         Set(By.Id("clientSearch"), query);
     }
 
@@ -58,6 +78,7 @@ internal sealed class AppointmentsPage(IWebDriver driver)
         var element = driver.FindElement(by);
         element.Clear();
         element.SendKeys(value);
+        TestDelay.Wait();
     }
 
     private void SetDomValue(By by, string value)
@@ -67,6 +88,7 @@ internal sealed class AppointmentsPage(IWebDriver driver)
             "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('change', { bubbles: true }));",
             element,
             value);
+        TestDelay.Wait();
     }
 
     private static string XPathLiteral(string value)

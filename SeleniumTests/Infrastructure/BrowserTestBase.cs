@@ -15,7 +15,6 @@ public abstract class BrowserTestBase
     public void OpenBrowser()
     {
         var options = new ChromeOptions();
-        options.AddArgument("--headless=new");
         options.AddArgument("--window-size=1440,1100");
         options.AddArgument("--disable-search-engine-choice-screen");
         options.AddArgument("--no-sandbox");
