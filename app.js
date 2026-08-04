@@ -1,4 +1,7 @@
 const STORAGE_KEY = "navaja-nube-demo-v4";
+const AUTH_KEY = "navaja-nube-authenticated";
+const DEMO_USER = "admin";
+const DEMO_PASSWORD = "Navaja2026";
 
 const services = [
   { name: "Corte clásico", price: 650, duration: 45 },
@@ -147,6 +150,26 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
 }
 
+function setAuthenticated(isAuthenticated) {
+  document.querySelector("#loginScreen").hidden = isAuthenticated;
+  document.querySelector("#appShell").hidden = !isAuthenticated;
+  if (isAuthenticated) {
+    sessionStorage.setItem(AUTH_KEY, "true");
+  } else {
+    sessionStorage.removeItem(AUTH_KEY);
+  }
+}
+
+function deleteAppointment(id) {
+  const appointment = state.appointments.find((item) => item.id === id);
+  if (!appointment) return;
+  if (!window.confirm(`¿Eliminar la cita de ${appointment.client}?`)) return;
+  state.appointments = state.appointments.filter((item) => item.id !== id);
+  saveState();
+  renderAll();
+  showToast("Cita eliminada correctamente");
+}
+
 function openModal(id) {
   document.querySelector(`#${id}`).classList.add("open");
 }
@@ -259,7 +282,7 @@ function renderAppointments() {
 
   document.querySelector("#agendaList").innerHTML = appointments.length
     ? appointments.map((appointment) => `
-      <div class="appointment-row ${appointment.status}">
+      <div class="appointment-row ${appointment.status}" data-appointment-id="${appointment.id}">
         <span class="appointment-time">${formatTime(appointment.time)}</span>
         <span class="appointment-color ${appointment.status}"></span>
         <div class="appointment-info">
@@ -275,6 +298,7 @@ function renderAppointments() {
           ${appointment.status !== "cancelled"
             ? `<button class="mini-button" data-cancel-appointment="${appointment.id}">Cancelar</button>`
             : ""}
+          <button class="mini-button danger" data-delete-appointment="${appointment.id}">Eliminar</button>
         </div>
       </div>
     `).join("")
@@ -297,6 +321,9 @@ function renderAppointments() {
   });
   document.querySelectorAll("[data-cancel-appointment]").forEach((button) => {
     button.addEventListener("click", () => updateAppointmentStatus(Number(button.dataset.cancelAppointment), "cancelled"));
+  });
+  document.querySelectorAll("[data-delete-appointment]").forEach((button) => {
+    button.addEventListener("click", () => deleteAppointment(Number(button.dataset.deleteAppointment)));
   });
 }
 
@@ -557,6 +584,32 @@ document.querySelector("#mobileMenu").addEventListener("click", () => {
   document.querySelector(".sidebar").classList.toggle("open");
 });
 
+document.querySelector("#loginForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const username = document.querySelector("#loginUsername").value.trim();
+  const password = document.querySelector("#loginPassword").value;
+  const error = document.querySelector("#loginError");
+
+  if (!username || !password) {
+    error.textContent = "Completa el usuario y la contraseña.";
+    return;
+  }
+  if (username !== DEMO_USER || password !== DEMO_PASSWORD) {
+    error.textContent = "Usuario o contraseña incorrectos.";
+    return;
+  }
+
+  error.textContent = "";
+  setAuthenticated(true);
+  renderAll();
+});
+
+document.querySelector("#logoutButton").addEventListener("click", () => {
+  document.querySelector("#loginForm").reset();
+  document.querySelector("#loginError").textContent = "";
+  setAuthenticated(false);
+});
+
 document.querySelector("#newAppointmentButton").addEventListener("click", prepareNewAppointment);
 document.querySelector("#sideNewAppointment").addEventListener("click", prepareNewAppointment);
 document.querySelector("#publicTicketButton").addEventListener("click", prepareTicketRequest);
@@ -681,4 +734,5 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+setAuthenticated(sessionStorage.getItem(AUTH_KEY) === "true");
 renderAll();

@@ -1,0 +1,6 @@
+node_modules/
+SeleniumTests/bin/
+SeleniumTests/obj/
+TestResults/
+*.user
+*.suo

@@ -1,0 +1,1206 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+ <title>Pruebas automatizadas - Navaja & Nube</title>
+ <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c439bdbc7bade3d85af3b90e9e69c30ebc87445f/commons/img/logo.png">
+ <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c439bdbc7bade3d85af3b90e9e69c30ebc87445f/commons/img/logo.png">
+ <link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@78fa5a2421587b8228150e93142e5ba97178e85b/spark/css/spark-style.css" rel="stylesheet" />
+ <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+ <script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@78fa5a2421587b8228150e93142e5ba97178e85b/spark/js/jsontree.js"></script>
+ <style></style>
+</head>
+<body class="spa  standard">
+ <div class="app">
+  <div class="layout">
+   <div class="header navbar">
+ <div class="vheader">
+  <div class="nav-logo">
+   <a href="#">
+	 <div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c43b89d03a7c43dae8bb8f0f078bad1997af6b3b/commons/img/logo.png')"></div>
+   </a>
+  </div>
+  <ul class="nav-left">
+   <li class="search-box">
+	<a class="search-toggle" href="#"><i class="search-icon fa fa-search"></i><i class="search-icon-close fa fa-close"></i></a>
+   </li>
+   <li class="search-input">
+    <input id="search-tests" class="form-control" type="text" placeholder="Search...">
+   </li>
+  </ul>
+  <ul class="nav-right">
+   <li class="m-r-10"><a href="#"><span class="badge badge-primary">Resultados Selenium / NUnit</span></a></li>
+   <li class="m-r-10">
+    <a href="#"><span class="badge badge-primary">3/8/2026 11:50:41 p. m.</span></a>
+   </li>
+  </ul>
+ </div>
+</div>
+   <div class="side-nav">
+ <div class="side-nav-inner">
+  <ul class="side-nav-menu">
+   <li class="nav-item dropdown" onclick="toggleView('test-view')">
+    <a id="nav-test" class="dropdown-toggle" href="#">
+     <span class="ico"><i class="fa fa-list"></i></span>
+    </a>
+   </li>
+    <li class="nav-item dropdown" onclick="toggleView('category-view')">
+     <a id="nav-category" class="dropdown-toggle" href="#">
+      <span class="ico"><i class="fa fa-tag"></i></span>
+     </a>
+    </li>
+   <li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+    <a id="nav-dashboard" class="dropdown-toggle" href="#">
+     <span class="ico"><i class="fa fa-bar-chart"></i></span>
+    </a>
+   </li>
+  </ul>
+ </div>
+</div>
+
+   <div class="vcontainer">
+    <div class="main-content">
+     
+
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+      <ul class="tools pull-left">
+        <li><a href="#"><span class="font-size-14">Tests</span></a></li>
+      </ul>
+      <ul class="tools text-right">
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+          <ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+ <a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>             <div class="dropdown-divider"></div>
+            <a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+          </ul>
+        </li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+          <ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+ <a class="dropdown-item" href="#">Limites</a>  <a class="dropdown-item" href="#">Negativa</a>  <a class="dropdown-item" href="#">CaminoFeliz</a>           </ul>
+        </li>
+      </ul>
+    </div>
+    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item" status="pass" test-id="1"
+          author=""
+          tag="Limites "
+          device="">
+          <div class="test-detail">
+            <p class="name">ClienteConSesentaCaracteres_SeAcepta</p>
+            <p class="text-sm">
+              <span>11:50:41 p. m.</span> / <span>1897.49 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">ClienteConSesentaCaracteres_SeAcepta</h5>
+                  <span class='badge badge-success'>3/8/2026 11:50:41 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:50:43 p. m.</span>
+                  <span class='badge badge-default'>1897.49 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Limites</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:50:43</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/ClienteConSesentaCaracteres_SeAcepta.png' src="screenshots/ClienteConSesentaCaracteres_SeAcepta.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="2"
+          author=""
+          tag="Negativa "
+          device="">
+          <div class="test-detail">
+            <p class="name">ClienteVacio_NoPermiteCrearLaCita</p>
+            <p class="text-sm">
+              <span>11:50:50 p. m.</span> / <span>1336.44 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">ClienteVacio_NoPermiteCrearLaCita</h5>
+                  <span class='badge badge-success'>3/8/2026 11:50:50 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:50:52 p. m.</span>
+                  <span class='badge badge-default'>1336.44 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Negativa</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:50:52</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/ClienteVacio_NoPermiteCrearLaCita.png' src="screenshots/ClienteVacio_NoPermiteCrearLaCita.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="3"
+          author=""
+          tag="CaminoFeliz "
+          device="">
+          <div class="test-detail">
+            <p class="name">DatosValidos_CreanUnaCita</p>
+            <p class="text-sm">
+              <span>11:50:54 p. m.</span> / <span>1112.59 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">DatosValidos_CreanUnaCita</h5>
+                  <span class='badge badge-success'>3/8/2026 11:50:54 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:50:55 p. m.</span>
+                  <span class='badge badge-default'>1112.59 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> CaminoFeliz</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:50:55</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/DatosValidos_CreanUnaCita.png' src="screenshots/DatosValidos_CreanUnaCita.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="4"
+          author=""
+          tag="Negativa "
+          device="">
+          <div class="test-detail">
+            <p class="name">CancelarConfirmacion_ConservaLaCita</p>
+            <p class="text-sm">
+              <span>11:50:57 p. m.</span> / <span>892.12 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">CancelarConfirmacion_ConservaLaCita</h5>
+                  <span class='badge badge-success'>3/8/2026 11:50:57 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:50:58 p. m.</span>
+                  <span class='badge badge-default'>892.12 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Negativa</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:50:58</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/CancelarConfirmacion_ConservaLaCita.png' src="screenshots/CancelarConfirmacion_ConservaLaCita.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="5"
+          author=""
+          tag="CaminoFeliz "
+          device="">
+          <div class="test-detail">
+            <p class="name">ConfirmarEliminacion_QuitaLaCita</p>
+            <p class="text-sm">
+              <span>11:51:00 p. m.</span> / <span>2438.73 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">ConfirmarEliminacion_QuitaLaCita</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:00 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:02 p. m.</span>
+                  <span class='badge badge-default'>2438.73 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> CaminoFeliz</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:02</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/ConfirmarEliminacion_QuitaLaCita.png' src="screenshots/ConfirmarEliminacion_QuitaLaCita.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="6"
+          author=""
+          tag="Limites "
+          device="">
+          <div class="test-detail">
+            <p class="name">EliminarUnicaCitaConNombreEspecifico_NoAfectaLasDemas</p>
+            <p class="text-sm">
+              <span>11:51:04 p. m.</span> / <span>2812.41 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">EliminarUnicaCitaConNombreEspecifico_NoAfectaLasDemas</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:04 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:07 p. m.</span>
+                  <span class='badge badge-default'>2812.41 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Limites</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:07</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/EliminarUnicaCitaConNombreEspecifico_NoAfectaLasDemas.png' src="screenshots/EliminarUnicaCitaConNombreEspecifico_NoAfectaLasDemas.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="7"
+          author=""
+          tag="Negativa "
+          device="">
+          <div class="test-detail">
+            <p class="name">ContrasenaIncorrecta_MuestraError</p>
+            <p class="text-sm">
+              <span>11:51:09 p. m.</span> / <span>411.12 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">ContrasenaIncorrecta_MuestraError</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:09 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:10 p. m.</span>
+                  <span class='badge badge-default'>411.12 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=7</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Negativa</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:10</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/ContrasenaIncorrecta_MuestraError.png' src="screenshots/ContrasenaIncorrecta_MuestraError.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="8"
+          author=""
+          tag="CaminoFeliz "
+          device="">
+          <div class="test-detail">
+            <p class="name">CredencialesValidas_PermitenIngresar</p>
+            <p class="text-sm">
+              <span>11:51:11 p. m.</span> / <span>757.2 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">CredencialesValidas_PermitenIngresar</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:11 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:12 p. m.</span>
+                  <span class='badge badge-default'>757.2 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> CaminoFeliz</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:12</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/CredencialesValidas_PermitenIngresar.png' src="screenshots/CredencialesValidas_PermitenIngresar.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="9"
+          author=""
+          tag="Limites "
+          device="">
+          <div class="test-detail">
+            <p class="name">UsuarioMayorAlMaximo_SeLimitaATreintaCaracteres</p>
+            <p class="text-sm">
+              <span>11:51:14 p. m.</span> / <span>355.01 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">UsuarioMayorAlMaximo_SeLimitaATreintaCaracteres</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:14 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:15 p. m.</span>
+                  <span class='badge badge-default'>355.01 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Limites</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:15</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/UsuarioMayorAlMaximo_SeLimitaATreintaCaracteres.png' src="screenshots/UsuarioMayorAlMaximo_SeLimitaATreintaCaracteres.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="10"
+          author=""
+          tag="CaminoFeliz "
+          device="">
+          <div class="test-detail">
+            <p class="name">NombreExistente_MuestraElCliente</p>
+            <p class="text-sm">
+              <span>11:51:17 p. m.</span> / <span>847.69 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">NombreExistente_MuestraElCliente</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:17 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:17 p. m.</span>
+                  <span class='badge badge-default'>847.69 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=10</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> CaminoFeliz</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:17</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/NombreExistente_MuestraElCliente.png' src="screenshots/NombreExistente_MuestraElCliente.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="11"
+          author=""
+          tag="Negativa "
+          device="">
+          <div class="test-detail">
+            <p class="name">NombreInexistente_MuestraSinResultados</p>
+            <p class="text-sm">
+              <span>11:51:19 p. m.</span> / <span>829.92 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">NombreInexistente_MuestraSinResultados</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:19 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:20 p. m.</span>
+                  <span class='badge badge-default'>829.92 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=11</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Negativa</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:20</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/NombreInexistente_MuestraSinResultados.png' src="screenshots/NombreInexistente_MuestraSinResultados.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="12"
+          author=""
+          tag="Limites "
+          device="">
+          <div class="test-detail">
+            <p class="name">TelefonoCompleto_DeDoceCaracteresEncuentraCoincidenciaExacta</p>
+            <p class="text-sm">
+              <span>11:51:22 p. m.</span> / <span>882.95 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">TelefonoCompleto_DeDoceCaracteresEncuentraCoincidenciaExacta</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:22 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:23 p. m.</span>
+                  <span class='badge badge-default'>882.95 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=12</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Limites</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:23</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/TelefonoCompleto_DeDoceCaracteresEncuentraCoincidenciaExacta.png' src="screenshots/TelefonoCompleto_DeDoceCaracteresEncuentraCoincidenciaExacta.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="13"
+          author=""
+          tag="CaminoFeliz "
+          device="">
+          <div class="test-detail">
+            <p class="name">CambioDeNombre_ActualizaLaCita</p>
+            <p class="text-sm">
+              <span>11:51:25 p. m.</span> / <span>907.78 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">CambioDeNombre_ActualizaLaCita</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:25 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:26 p. m.</span>
+                  <span class='badge badge-default'>907.78 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=13</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> CaminoFeliz</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:26</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/CambioDeNombre_ActualizaLaCita.png' src="screenshots/CambioDeNombre_ActualizaLaCita.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="14"
+          author=""
+          tag="Negativa "
+          device="">
+          <div class="test-detail">
+            <p class="name">NombreVacio_NoPermiteActualizar</p>
+            <p class="text-sm">
+              <span>11:51:28 p. m.</span> / <span>1254.86 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">NombreVacio_NoPermiteActualizar</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:28 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:29 p. m.</span>
+                  <span class='badge badge-default'>1254.86 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=14</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Negativa</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:29</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/NombreVacio_NoPermiteActualizar.png' src="screenshots/NombreVacio_NoPermiteActualizar.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+        <li class="test-item" status="pass" test-id="15"
+          author=""
+          tag="Limites "
+          device="">
+          <div class="test-detail">
+            <p class="name">NotasDeDoscientosCaracteres_SeGuardanCompletas</p>
+            <p class="text-sm">
+              <span>11:51:32 p. m.</span> / <span>1307.35 ms</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="detail-head">
+              <div class="p-v-10">
+                <div class="info">
+                  <h5 class="test-status text-pass">NotasDeDoscientosCaracteres_SeGuardanCompletas</h5>
+                  <span class='badge badge-success'>3/8/2026 11:51:32 p. m.</span>
+                  <span class='badge badge-danger'>3/8/2026 11:51:33 p. m.</span>
+                  <span class='badge badge-default'>1307.35 ms</span>
+                  &middot; <span class='uri-anchor badge badge-default'>#test-id=15</span>
+                  <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+                  <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+                  <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+                </div>
+ <div class="m-t-15"> <span class="badge badge-pill badge-default"><i class="fa fa-tag"></i> Limites</span> </div>               </div>
+            </div>
+
+
+<div class="detail-body mt-4">
+
+
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>ago 03, 2026 23:51:33</td>
+        <td>
+Escenario completado correctamente.
+  <div class="row mb-3">
+   <div class="col-md-3">
+     <img data-featherlight='screenshots/NotasDeDoscientosCaracteres_SeGuardanCompletas.png' src="screenshots/NotasDeDoscientosCaracteres_SeGuardanCompletas.png">
+  </div>
+ </div>
+        </td>
+      </tr>
+  </tbody>
+</table></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="test-content scrollable">
+    <div class="test-content-tools">
+      <ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+    </div>
+    <div class="test-content-detail"><div class="detail-body"></div></div>
+  </div>
+</div>
+
+
+<div class="test-wrapper row view category-view attributes-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+      <ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+      <ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">3</span></a></li></ul>
+    </div>
+    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>5</span>             </span>
+            <p class="name">Limites</p>
+            <p class="duration text-sm">5 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>Limites</h4>
+ <span status="pass" class='badge log pass-bg'>5 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:50:41 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='1' id='1'>ClienteConSesentaCaracteres_SeAcepta</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:04 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='6' id='6'>EliminarUnicaCitaConNombreEspecifico_NoAfectaLasDemas</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:14 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='9' id='9'>UsuarioMayorAlMaximo_SeLimitaATreintaCaracteres</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:22 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='12' id='12'>TelefonoCompleto_DeDoceCaracteresEncuentraCoincidenciaExacta</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:32 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='15' id='15'>NotasDeDoscientosCaracteres_SeGuardanCompletas</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>5</span>             </span>
+            <p class="name">Negativa</p>
+            <p class="duration text-sm">5 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>Negativa</h4>
+ <span status="pass" class='badge log pass-bg'>5 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:50:50 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='2' id='2'>ClienteVacio_NoPermiteCrearLaCita</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:50:57 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='4' id='4'>CancelarConfirmacion_ConservaLaCita</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:09 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='7' id='7'>ContrasenaIncorrecta_MuestraError</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:19 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='11' id='11'>NombreInexistente_MuestraSinResultados</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:28 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='14' id='14'>NombreVacio_NoPermiteActualizar</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li class="test-item">
+          <div class="test-detail">
+            <span class="meta">
+ <span class='badge log pass-bg'>5</span>             </span>
+            <p class="name">CaminoFeliz</p>
+            <p class="duration text-sm">5 tests</p>
+          </div>
+          <div class="test-contents d-none">
+            <div class="info">
+              <h4>CaminoFeliz</h4>
+ <span status="pass" class='badge log pass-bg'>5 passed</span>             </div>
+            <table class='table table-sm mt-4'>
+              <thead>
+                <tr>
+                  <th class="status-col">Status</th>
+                  <th class="timestamp-col">Timestamp</th>
+                  <th>TestName</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:50:54 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='3' id='3'>DatosValidos_CreanUnaCita</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:00 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='5' id='5'>ConfirmarEliminacion_QuitaLaCita</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:11 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='8' id='8'>CredencialesValidas_PermitenIngresar</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:17 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='10' id='10'>NombreExistente_MuestraElCliente</a>
+                  </td>
+                </tr>
+                <tr class="tag-test-status" status="pass">
+                  <td><span class="badge log pass-bg">Pass</span></td>
+                  <td>11:51:25 p. m.</td>
+                  <td>
+                    <a href="#" class="linked" test-id='13' id='13'>CambioDeNombre_ActualizaLaCita</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="test-content scrollable">
+    <div class="test-content-detail">
+      <div class="detail-body"></div>
+    </div>
+  </div>
+</div>
+     
+
+<div class="container-fluid p-4 view dashboard-view">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0">Started</p>
+          <h3>3/8/2026 11:50:41 p. m.</h3>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0">Ended</p>
+          <h3>3/8/2026 11:51:33 p. m.</h3>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0 text-pass">Tests Passed</p>
+          <h3>15</h3>
+      </div></div>
+    </div>
+    <div class="col-md-3">
+      <div class="card"><div class="card-body">
+          <p class="m-b-0 text-fail">Tests Failed</p>
+          <h3>0</h3>
+      </div></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6 class="card-title">Tests</h6>
+        </div>
+        <div class="card-body">
+          <div class="">
+            <canvas id='parent-analysis' width='115' height='90'></canvas>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><small data-tooltip='1%'>
+            <b>15</b> tests passed
+            </small>
+          </div>
+          <div>
+            <small data-tooltip='0%'><b>0</b> tests failed, 
+            <b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h6 class="card-title">Log events</h6>
+        </div>
+        <div class="card-body">
+          <div class="">
+            <canvas id='events-analysis' width='115' height='90'></canvas>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div><small data-tooltip='1%'><b>15</b> events passed</small></div>
+          <div>
+            <small data-tooltip='0%'><b>0</b> events failed, 
+            <b data-tooltip='%'>0</b> others
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row"><div class="col-md-12">
+    <div class="card"><div class="card-header"><p>Timeline</p></div>
+      <div class="card-body pt-0"><div>
+        <canvas id="timeline" height="120"></canvas>
+      </div></div>
+    </div>
+  </div></div>
+  <script>
+	var timeline = { "ClienteConSesentaCaracteres_SeAcepta":1897.486,"ClienteVacio_NoPermiteCrearLaCita":1336.4442,"DatosValidos_CreanUnaCita":1112.5873,"CancelarConfirmacion_ConservaLaCita":892.1186,"ConfirmarEliminacion_QuitaLaCita":2438.727,"EliminarUnicaCitaConNombreEspecifico_NoAfectaLasDemas":2812.406,"ContrasenaIncorrecta_MuestraError":411.1157,"CredencialesValidas_PermitenIngresar":757.1961,"UsuarioMayorAlMaximo_SeLimitaATreintaCaracteres":355.0143,"NombreExistente_MuestraElCliente":847.6853,"NombreInexistente_MuestraSinResultados":829.915,"TelefonoCompleto_DeDoceCaracteresEncuentraCoincidenciaExacta":882.954,"CambioDeNombre_ActualizaLaCita":907.7832,"NombreVacio_NoPermiteActualizar":1254.8585,"NotasDeDoscientosCaracteres_SeGuardanCompletas":1307.3523 };
+  </script>
+  <div class="row">
+    <div class="col-md-4 category-container">
+      <div class="card">
+        <div class="card-header"><p>Tags</p></div>
+        <div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+          <thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+            <tr>
+              <td>Limites</td>
+              <td>5</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>Negativa</td>
+              <td>5</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>CaminoFeliz</td>
+              <td>5</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>100%</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+      <div class="col-md-4 sysenv-container">
+      <div class="card">
+        <div class="card-header"><p>System/Environment</p></div>
+        <div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+          <thead><tr class="bg-gray"><th>Name</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Aplicación</td>
+              <td>Navaja & Nube</td>
+            </tr>
+            <tr>
+              <td>Tecnología</td>
+              <td>C# + Selenium + NUnit</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var statusGroup = {
+    parentCount: 15,
+    childCount: 0,
+    grandChildCount: 0,
+    eventsCount: 15,
+
+passParent:15,failParent:0,warningParent:0,skipParent:0,    
+passChild:0,failChild:0,warningChild:0,skipChild:0,infoChild:0,    
+passGrandChild:0,failGrandChild:0,warningGrandChild:0,skipGrandChild:0,infoGrandChild:0,    
+passEvents:15,failEvents:0,warningEvents:0,skipEvents:0,infoEvents:0,  };
+</script>
+
+    </div>
+   </div>
+  </div>
+ </div>
+ <script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@c439bdbc7bade3d85af3b90e9e69c30ebc87445f/spark/js/spark-script.js"></script>
+<script type='text/javascript'></script>
+</body>
+</html>
