@@ -6,7 +6,6 @@ registro de citas y búsqueda de clientes. Los datos se guardan en el navegador,
 así que no hace falta configurar una base de datos.
 
 ## Credenciales
-
 Para iniciar sesión:
 
 - Usuario: `admin`
