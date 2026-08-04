@@ -2,5 +2,6 @@ node_modules/
 SeleniumTests/bin/
 SeleniumTests/obj/
 TestResults/
+documentacion/
 *.user
 *.suo
