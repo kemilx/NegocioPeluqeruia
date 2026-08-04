@@ -1,48 +1,37 @@
 # Navaja & Nube
 
-Aplicación web de demostración para administrar una peluquería. Incluye inicio de
-sesión, gestión de citas, consulta de clientes, inventario y solicitudes de servicio.
+Este es el proyecto que utilicé para la tarea de pruebas automatizadas. Es una
+página sencilla para manejar las citas de una peluquería. Tiene inicio de sesión,
+registro de citas y búsqueda de clientes. Los datos se guardan en el navegador,
+así que no hace falta configurar una base de datos.
 
-## Ejecutar la aplicación
+## Cómo abrir la página
 
-Requisitos: Node.js 18 o posterior.
+Se necesita Node.js. Desde la carpeta del proyecto se ejecuta:
 
 ```powershell
 npm start
 ```
 
-La aplicación estará disponible en `http://127.0.0.1:4173`.
+Después se abre `http://127.0.0.1:4173` en el navegador.
 
-Credenciales de demostración:
+Para iniciar sesión:
 
 - Usuario: `admin`
 - Contraseña: `Navaja2026`
 
-## Pruebas automatizadas
+## Pruebas
 
-La solución usa C#, Selenium WebDriver y NUnit. Requiere .NET 8, Google Chrome y
-Node.js.
+Las pruebas están hechas en C# con Selenium WebDriver y NUnit. Para ejecutarlas
+se necesita .NET 8 y Google Chrome:
 
 ```powershell
 dotnet test .\SeleniumTests\SeleniumTests.csproj
 ```
 
-La suite inicia la aplicación automáticamente y ejecuta 15 escenarios: camino
-feliz, prueba negativa y prueba de límites para cada una de las cinco historias.
+En total son 15 pruebas, tres para cada historia de usuario: una prueba correcta,
+una negativa y una de límites. Al terminar se guardan el reporte y las capturas en
+la carpeta `SeleniumTests/artifacts`.
 
-Las evidencias se generan en:
-
-- `SeleniumTests/artifacts/reporte.html`
-- `SeleniumTests/artifacts/screenshots/`
-
-## Estructura principal
-
-- `SeleniumTests/Tests/`: escenarios automatizados.
-- `SeleniumTests/Pages/`: objetos de página usados por las pruebas.
-- `SeleniumTests/Infrastructure/`: inicio del servidor, navegador y reporte.
-- `documentacion/`: historias de usuario y guía de entrega.
-
-Las historias oficiales están registradas en Jira. El archivo
-`documentacion/Historias-para-Jira.md` se conserva como referencia del proyecto.
-
-Los datos de la aplicación son demostrativos y se guardan en `localStorage`.
+Las historias utilizadas en Jira también están copiadas en la carpeta
+`documentacion` para tenerlas como referencia.
